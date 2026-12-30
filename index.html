@@ -202,6 +202,7 @@ function progress(){$('progress').style.width=(opened?Math.max(0,Math.min(1,scro
 addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);
 addEventListener('online',clock);addEventListener('pageshow',clock);document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();tick()}});
 tick();clock();setInterval(tick,250);if(!inline)setInterval(clock,60000);
-
+// Releer el enlace si se abre en la misma pestaña con un fragmento diferente.
+if (!inline) addEventListener('hashchange',()=>location.reload());
 </script>
 </body></html>
