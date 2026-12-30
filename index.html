@@ -93,7 +93,7 @@ footer{text-align:center;margin-top:2.2em}.signature{text-align:right;font-size:
 </div>
 </div>
 <div aria-live="polite"><button id="open" hidden>Abrir mi carta <span aria-hidden="true">♡</span></button></div>
-<div class="when">31 de diciembre de 2026<span>·</span>11:30 p. m.<small>Hora de Colombia</small></div>
+<div class="when"><time datetime="2026-12-31T22:15:00-05:00">31 de diciembre de 2026<span>·</span>10:15 p. m.</time><small>Hora de Colombia</small></div>
 </section>
 </main>
 <button id="music" hidden aria-label="Reproducir música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5L21 3V15M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></svg></button>
@@ -102,9 +102,9 @@ footer{text-align:center;margin-top:2.2em}.signature{text-align:right;font-size:
 <dialog id="viewer"><button id="close" aria-label="Cerrar foto">×</button><div id="full"></div><p></p></dialog>
 <div id="sparkles" aria-hidden="true"></div>
 <script>
-const {preview,embedded,backgrounds,sound}={"preview":false,"embedded":null,"backgrounds":null,"sound":null};
+const {preview,embedded,backgrounds,sound}={"preview":false,"embedded":null,"backgrounds":null,"sound":"el-baifo.mp3"};
 const $=id=>document.getElementById(id), q=(sel)=>document.querySelector(sel);
-const deadline=Date.parse("2026-12-31T23:30:00-05:00");
+const deadline=Date.parse(q('.when time').dateTime);
 const digits=document.querySelectorAll('.unit b'),waiting=$('waiting'),trigger=$('open'),cover=$('cover'),paper=$('paper'),viewer=$('viewer'),music=$('music');
 const inline=!!embedded;
 const unlockCode=inline?'':location.hash.slice(1);
@@ -151,7 +151,9 @@ for(let i=0;i<40;i++){
 }
 let player,muted=false;
 function setAudio(source){
- if(!source)return;player=new Audio(source);player.loop=true;player.volume=.38;music.hidden=false;
+ if(!source)return;
+ // El MP3 ya tiene el volumen de fondo y los fundidos aplicados.
+ player=new Audio(source);player.loop=true;music.hidden=false;
  const status=()=>{music.classList.toggle('playing',!player.paused);music.setAttribute('aria-label',player.paused?'Reproducir música':'Pausar música');music.title=music.getAttribute('aria-label')};
  player.onpause=player.onplay=status;
  music.onclick=()=>{if(player.paused){muted=false;player.play().catch(()=>{})}else{muted=true;player.pause()}};
